@@ -11,6 +11,7 @@
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_panel_vendor.h"
 #include "esp_err.h"
+#include "image.h"
 #include <string.h>
 
 #define PIN_SDA 21
@@ -39,6 +40,11 @@ void drawlines(esp_lcd_panel_handle_t panel)
     memset(fb, 0x11, sizeof(fb));
 
     ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, 0, 0, 128, 64, fb));
+}
+
+void drawlogo(esp_lcd_panel_handle_t panel) 
+{
+    ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, 0, 0, 128, 64, image_data));
 }
 
 void app_main(void)
@@ -79,5 +85,7 @@ void app_main(void)
     ESP_ERROR_CHECK(esp_lcd_panel_init(panel));
     ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel, true));
 
-    drawlines(panel);
+    // drawlines(panel);
+
+    drawlogo(panel);
 }
